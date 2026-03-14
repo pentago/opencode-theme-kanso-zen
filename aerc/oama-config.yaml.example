@@ -1,0 +1,51 @@
+# oama configuration example
+# Path: ~/.config/oama/config.yaml
+# oama handles OAuth2 tokens for aerc (Microsoft accounts).
+# Full docs: https://github.com/pdobsan/oama
+#
+# Usage after configuring:
+#   oama authorize microsoft you@outlook.com
+#   oama authorize microsoft you@company.com
+#
+# Then reference in accounts.conf via:
+#   source-cred-cmd   = oama access you@outlook.com
+#   outgoing-cred-cmd = oama access you@outlook.com
+
+services:
+  # ── Personal Outlook / Hotmail ─────────────────────────────────────────────
+  # Requires an Azure app registration (free personal Azure account).
+  # See accounts.conf comments for the full Azure setup walkthrough.
+  microsoft-personal:
+    client_id:     "YOUR_AZURE_APP_CLIENT_ID"
+    client_secret: "YOUR_AZURE_APP_CLIENT_SECRET"
+    auth_endpoint:  "https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
+    token_endpoint: "https://login.microsoftonline.com/common/oauth2/v2.0/token"
+    redirect_uri:   "http://localhost/"
+    scopes:
+      - "offline_access"
+      - "openid"
+      - "email"
+      - "profile"
+      - "https://outlook.office.com/IMAP.AccessAsUser.All"
+      - "https://outlook.office.com/SMTP.Send"
+
+  # ── Office 365 / Work account ──────────────────────────────────────────────
+  # Option 1: Use your company's app registration (ask IT for client_id/secret).
+  # Option 2: Use Thunderbird's well-known public client (no secret required —
+  #   this works for many tenants that allow public clients):
+  #     client_id:     "9e5f94bc-e8a4-4e73-b8be-63364c29d753"
+  #     client_secret: ""
+  #   Replace tenant_id with your company's Entra tenant ID.
+  microsoft-o365:
+    client_id:     "YOUR_O365_CLIENT_ID"
+    client_secret: "YOUR_O365_CLIENT_SECRET"
+    auth_endpoint:  "https://login.microsoftonline.com/YOUR_TENANT_ID/oauth2/v2.0/authorize"
+    token_endpoint: "https://login.microsoftonline.com/YOUR_TENANT_ID/oauth2/v2.0/token"
+    redirect_uri:   "http://localhost/"
+    scopes:
+      - "offline_access"
+      - "openid"
+      - "email"
+      - "profile"
+      - "https://outlook.office.com/IMAP.AccessAsUser.All"
+      - "https://outlook.office.com/SMTP.Send"
